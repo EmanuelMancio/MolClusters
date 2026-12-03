@@ -13,9 +13,9 @@
 # The base images are pinned by digest (as well as tag), so a build uses exactly the
 # images Dependabot last proposed and they reviewed, not whatever the tag points to now.
 
-FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM ghcr.io/astral-sh/uv:0.13.12@sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb AS uv
 
-FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS build
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS build
 COPY --from=uv /uv /usr/local/bin/uv
 # The environment is built where it will run: its scripts' shebangs are absolute paths.
 ENV UV_PROJECT_ENVIRONMENT=/opt/molclusters \
@@ -31,7 +31,7 @@ COPY LICENSES LICENSES
 COPY src src
 RUN uv sync --locked --no-dev --no-editable
 
-FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 LABEL org.opencontainers.image.title="MolClusters" \
       org.opencontainers.image.description="Track the formation, growth, splitting, merging and lifetime of molecular clusters in molecular dynamics trajectories" \
       org.opencontainers.image.licenses="LGPL-3.0-or-later" \
