@@ -69,7 +69,7 @@ jobs:
       # gets no OIDC token) doesn't fail the job.
       - name: Upload coverage to Codecov
         if: matrix.python-version == '3.12'
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           files: coverage.xml
           use_oidc: true
