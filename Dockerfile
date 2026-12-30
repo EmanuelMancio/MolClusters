@@ -15,7 +15,7 @@
 
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
-FROM python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534 AS build
+FROM python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS build
 COPY --from=uv /uv /usr/local/bin/uv
 # The environment is built where it will run: its scripts' shebangs are absolute paths.
 ENV UV_PROJECT_ENVIRONMENT=/opt/molclusters \
@@ -31,7 +31,7 @@ COPY LICENSES LICENSES
 COPY src src
 RUN uv sync --locked --no-dev --no-editable
 
-FROM python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
+FROM python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
 LABEL org.opencontainers.image.title="MolClusters" \
       org.opencontainers.image.description="Track the formation, growth, splitting, merging and lifetime of molecular clusters in molecular dynamics trajectories" \
       org.opencontainers.image.licenses="LGPL-3.0-or-later" \
